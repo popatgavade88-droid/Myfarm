@@ -1,0 +1,27 @@
+// script.js - basic interactivity
+document.addEventListener('DOMContentLoaded', function(){
+  const navToggle = document.querySelector('.nav-toggle');
+  if(navToggle){
+    navToggle.addEventListener('click', ()=>{
+      document.querySelector('.nav-links').classList.toggle('active');
+    });
+  }
+  // Simple contact form front-end validation
+  const contactForm = document.getElementById('contactForm');
+  if(contactForm){
+    contactForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = this.querySelector('[name=name]').value.trim();
+      const email = this.querySelector('[name=email]').value.trim();
+      const message = this.querySelector('[name=message]').value.trim();
+      if(!name || !email || !message){
+        alert('Please fill all fields.');
+        return;
+      }
+      // For now we'll open mail client. In production replace with AJAX endpoint.
+      const subject = encodeURIComponent('Myfarm Service - Website Contact from ' + name);
+      const body = encodeURIComponent(message + '\n\nContact Email: ' + email);
+      window.location.href = `mailto:info@myfarm.com?subject=${subject}&body=${body}`;
+    });
+  }
+});
